@@ -8,7 +8,6 @@ import '../models/user.dart';
 import '../providers/auth_provider.dart';
 import '../services/api_service.dart';
 import '../services/device_info.dart';
-import '../widgets/mountain_illustration.dart';
 
 class LoginScreen extends StatefulWidget {
   const LoginScreen({super.key});
@@ -145,7 +144,11 @@ class _LoginScreenState extends State<LoginScreen> {
             constraints: BoxConstraints(minHeight: constraints.maxHeight),
             child: Column(
               children: [
-                const _Header(height: 360),
+                _Header(
+                  height: (constraints.maxHeight * 0.42)
+                      .clamp(280.0, 360.0)
+                      .toDouble(),
+                ),
                 _FormCard(
                   formKey: _formKey, // FIX: key diteruskan ke Form
                   emailCtrl: _emailCtrl,
@@ -159,6 +162,7 @@ class _LoginScreenState extends State<LoginScreen> {
                   validatePassword: _validatePassword,
                   onSubmit: loading ? null : _submit,
                   onGoogle: null, // belum aktif
+                  onForgotPassword: loading ? null : () => context.push('/forgot-password'),
                   onRegister: loading ? null : () => context.push('/register'),
                 ),
               ],
@@ -178,20 +182,68 @@ class _Header extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return MountainIllustration(
+    return SizedBox(
       height: height,
-      child: SafeArea(
-        child: Padding(
-          padding: const EdgeInsets.fromLTRB(24, 24, 24, 0),
-          child: Text(
-            'Selamat datang\nkembali',
-            style: Theme.of(context).textTheme.displaySmall?.copyWith(
-                  color: Colors.white,
-                  fontWeight: FontWeight.w700,
-                  height: 1.1,
-                ),
+      width: double.infinity,
+      child: Stack(
+        fit: StackFit.expand,
+        children: [
+          Image.asset(
+            'assets/images/bg_semeru.jpg',
+            fit: BoxFit.cover,
+            alignment: const Alignment(0, 0.38),
           ),
-        ),
+          const DecoratedBox(
+            decoration: BoxDecoration(
+              gradient: LinearGradient(
+                begin: Alignment.topCenter,
+                end: Alignment.bottomCenter,
+                colors: [
+                  Color(0x660B1B25),
+                  Color(0x120B1B25),
+                  Color(0x000B1B25),
+                  Color(0x550B1B25),
+                ],
+                stops: [0, 0.4, 0.68, 1],
+              ),
+            ),
+          ),
+          SafeArea(
+            child: Padding(
+              padding: const EdgeInsets.fromLTRB(24, 28, 24, 0),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  Text(
+                    'PENDAKI NUSANTARA',
+                    style: Theme.of(context).textTheme.labelLarge?.copyWith(
+                          color: Colors.white.withValues(alpha: 0.9),
+                          fontWeight: FontWeight.w700,
+                          letterSpacing: 1.6,
+                        ),
+                  ),
+                  const SizedBox(height: 12),
+                  Text(
+                    'Selamat datang\nkembali',
+                    style: Theme.of(context).textTheme.displaySmall?.copyWith(
+                          color: Colors.white,
+                          fontWeight: FontWeight.w700,
+                          height: 1.1,
+                          shadows: const [
+                            Shadow(
+                              color: Color(0x66000000),
+                              blurRadius: 12,
+                              offset: Offset(0, 2),
+                            ),
+                          ],
+                        ),
+                  ),
+                ],
+              ),
+            ),
+          ),
+        ],
       ),
     );
   }
@@ -213,6 +265,7 @@ class _FormCard extends StatelessWidget {
     required this.validatePassword,
     required this.onSubmit,
     required this.onGoogle,
+    required this.onForgotPassword,
     required this.onRegister,
   });
 
@@ -228,6 +281,7 @@ class _FormCard extends StatelessWidget {
   final String? Function(String?)? validatePassword;
   final VoidCallback? onSubmit;
   final VoidCallback? onGoogle;
+  final VoidCallback? onForgotPassword;
   final VoidCallback? onRegister;
 
   @override
@@ -309,7 +363,14 @@ class _FormCard extends StatelessWidget {
                   onPressed: onGoogle,
                   loading: loadingMode == 'google',
                 ),
-                const SizedBox(height: 28),
+                Align(
+                  alignment: Alignment.centerRight,
+                  child: TextButton(
+                    onPressed: onForgotPassword,
+                    child: const Text('Lupa kata sandi?'),
+                  ),
+                ),
+                const SizedBox(height: 8),
 
                 // ── Link daftar ───────────────────────────────────────
                 _RegisterLink(onTap: onRegister),

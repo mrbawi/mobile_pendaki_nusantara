@@ -1,6 +1,7 @@
 import 'dart:async';
 import 'dart:convert';
 import 'dart:io';
+import 'dart:typed_data';
 
 import 'package:http/http.dart' as http;
 import 'package:shared_preferences/shared_preferences.dart';
@@ -88,6 +89,55 @@ class ApiService {
   }) =>
       _send<T>('DELETE', url, body: body, query: query, dataParser: dataParser);
 
+  Future<ApiResponse<T>> postMultipart<T>(
+    String url, {
+    required Map<String, String> fields,
+    Uint8List? fileBytes,
+    String? fileName,
+    String fileField = 'image',
+    Map<String, String>? query,
+    T Function(dynamic)? dataParser,
+  }) async {
+    final token = await _getToken();
+    final uri = _buildUri(url, query);
+
+    try {
+      final request = http.MultipartRequest('POST', uri)
+        ..headers.addAll({
+          'Accept': 'application/json',
+          if (token != null) 'Authorization': 'Bearer $token',
+        })
+        ..fields.addAll(fields);
+
+      if (fileBytes != null && fileName != null) {
+        request.files.add(http.MultipartFile.fromBytes(
+          fileField,
+          fileBytes,
+          filename: fileName,
+        ));
+      }
+
+      final streamedResponse = await request.send().timeout(_timeout);
+      final response =
+          await http.Response.fromStream(streamedResponse).timeout(_timeout);
+
+      return _parseResponse<T>(
+        url: url,
+        statusCode: response.statusCode,
+        body: response.body,
+        dataParser: dataParser,
+      );
+    } on SocketException {
+      return _failure('Tidak bisa terhubung ke server');
+    } on TimeoutException {
+      return _failure('Tidak bisa terhubung ke server');
+    } on HttpException {
+      return _failure('Tidak bisa terhubung ke server');
+    } catch (_) {
+      return _failure('Terjadi kesalahan tidak terduga');
+    }
+  }
+
   // ---------------------------------------------------------------------------
   // Core
   // ---------------------------------------------------------------------------
@@ -166,7 +216,8 @@ class ApiService {
       onUnauthorized?.call();
     }
 
-    return ApiResponse.fromJson(json, statusCode: statusCode, dataParser: dataParser);
+    return ApiResponse.fromJson(json,
+        statusCode: statusCode, dataParser: dataParser);
   }
 
   static bool _isProtectedEndpoint(String url) =>

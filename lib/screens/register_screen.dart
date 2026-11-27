@@ -163,10 +163,31 @@ class _RegisterScreenState extends State<RegisterScreen> {
               child: SafeArea(
                 child: Padding(
                   padding: const EdgeInsets.fromLTRB(24, 24, 24, 0),
-                  child: Text(
-                    'Buat akun baru',
-                    style: Theme.of(context).textTheme.headlineLarge?.copyWith(
-                      color: Colors.white, fontWeight: FontWeight.w700),
+                  child: Row(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      IconButton(
+                        onPressed: () => context.go('/login'),
+                        tooltip: 'Kembali ke masuk',
+                        icon: const Icon(Icons.arrow_back_rounded,
+                            color: Colors.white),
+                      ),
+                      const SizedBox(width: 4),
+                      Expanded(
+                        child: Padding(
+                          padding: const EdgeInsets.only(top: 8),
+                          child: Text(
+                            'Buat akun baru',
+                            style: Theme.of(context)
+                                .textTheme
+                                .headlineLarge
+                                ?.copyWith(
+                                    color: Colors.white,
+                                    fontWeight: FontWeight.w700),
+                          ),
+                        ),
+                      ),
+                    ],
                   ),
                 ),
               ),

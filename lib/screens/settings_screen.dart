@@ -4,7 +4,7 @@ import 'package:provider/provider.dart';
 
 import '../constants/app_theme.dart';
 import '../providers/auth_provider.dart';
-import '../widgets/mountain_illustration.dart';
+import 'account_form_screens.dart';
 
 class SettingsScreen extends StatefulWidget {
   const SettingsScreen({super.key});
@@ -50,17 +50,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
         child: Column(
           children: [
             // ── Header ───────────────────────────────────────────────────
-            MountainIllustration(
-              height: 140,
-              child: SafeArea(
-                child: Padding(
-                  padding: const EdgeInsets.fromLTRB(24, 20, 24, 0),
-                  child: Text('Pengaturan',
-                    style: Theme.of(context).textTheme.headlineMedium?.copyWith(
-                      color: Colors.white, fontWeight: FontWeight.w700)),
-                ),
-              ),
-            ),
+            const AccountPageHeader(title: 'Pengaturan'),
 
             Padding(
               padding: const EdgeInsets.fromLTRB(16, 0, 16, 16),

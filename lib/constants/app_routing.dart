@@ -6,6 +6,7 @@ import '../models/mountain.dart';
 import '../providers/auth_provider.dart';
 import '../screens/collection_form_screen.dart';
 import '../screens/collections_screen.dart';
+import '../screens/account_form_screens.dart';
 import '../screens/explore_screen.dart';
 import '../screens/home_screen.dart';
 import '../screens/login_screen.dart';
@@ -72,6 +73,20 @@ GoRouter buildRouter(AuthProvider auth) => GoRouter(
         GoRoute(
           path: '/settings',
           builder: (_, __) => const SettingsScreen(),
+          routes: [
+            GoRoute(
+              path: 'edit-profile',
+              builder: (_, __) => const EditProfileScreen(),
+            ),
+            GoRoute(
+              path: 'password',
+              builder: (_, __) => const ChangePasswordScreen(),
+            ),
+          ],
+        ),
+        GoRoute(
+          path: '/forgot-password',
+          builder: (_, __) => const ForgotPasswordScreen(),
         ),
         // Shell dengan 5 tab bottom nav
         StatefulShellRoute.indexedStack(

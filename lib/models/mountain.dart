@@ -10,6 +10,18 @@ class Mountain {
     this.latitude,
     this.longitude,
     this.island,
+    this.imageUrl,
+    this.imageThumbUrl,
+    this.imageCredit,
+    this.imageLicense,
+    this.imageLicenseUrl,
+    this.imageSourceUrl,
+    this.history,
+    this.historySourceUrl,
+    this.historyLicense,
+    this.historyLicenseUrl,
+    this.wikipediaUrl,
+    this.province,
   });
 
   final int id;
@@ -31,6 +43,19 @@ class Mountain {
   /// Relasi pulau — bisa null jika endpoint tidak include relasi ini.
   final Island? island;
 
+  final String? imageUrl;
+  final String? imageThumbUrl;
+  final String? imageCredit;
+  final String? imageLicense;
+  final String? imageLicenseUrl;
+  final String? imageSourceUrl;
+  final String? history;
+  final String? historySourceUrl;
+  final String? historyLicense;
+  final String? historyLicenseUrl;
+  final String? wikipediaUrl;
+  final String? province;
+
   factory Mountain.fromJson(Map<String, dynamic> json) => Mountain(
         id: (json['id'] as num?)?.toInt() ?? 0,
         name: json['name'] as String? ?? '',
@@ -42,6 +67,18 @@ class Mountain {
         island: json['island'] == null
             ? null
             : Island.fromJson(Map<String, dynamic>.from(json['island'] as Map)),
+        imageUrl: json['image_url'] as String?,
+        imageThumbUrl: json['image_thumb_url'] as String?,
+        imageCredit: json['image_credit'] as String?,
+        imageLicense: json['image_license'] as String?,
+        imageLicenseUrl: json['image_license_url'] as String?,
+        imageSourceUrl: json['image_source_url'] as String?,
+        history: json['history'] as String?,
+        historySourceUrl: json['history_source_url'] as String?,
+        historyLicense: json['history_license'] as String?,
+        historyLicenseUrl: json['history_license_url'] as String?,
+        wikipediaUrl: json['wikipedia_url'] as String?,
+        province: json['province'] as String?,
       );
 
   Map<String, dynamic> toJson() => {
@@ -53,6 +90,18 @@ class Mountain {
         'latitude': latitude,
         'longitude': longitude,
         'island': island?.toJson(),
+        'image_url': imageUrl,
+        'image_thumb_url': imageThumbUrl,
+        'image_credit': imageCredit,
+        'image_license': imageLicense,
+        'image_license_url': imageLicenseUrl,
+        'image_source_url': imageSourceUrl,
+        'history': history,
+        'history_source_url': historySourceUrl,
+        'history_license': historyLicense,
+        'history_license_url': historyLicenseUrl,
+        'wikipedia_url': wikipediaUrl,
+        'province': province,
       };
 
   Mountain copyWith({
@@ -64,6 +113,18 @@ class Mountain {
     double? latitude,
     double? longitude,
     Island? island,
+    String? imageUrl,
+    String? imageThumbUrl,
+    String? imageCredit,
+    String? imageLicense,
+    String? imageLicenseUrl,
+    String? imageSourceUrl,
+    String? history,
+    String? historySourceUrl,
+    String? historyLicense,
+    String? historyLicenseUrl,
+    String? wikipediaUrl,
+    String? province,
   }) =>
       Mountain(
         id: id ?? this.id,
@@ -74,6 +135,18 @@ class Mountain {
         latitude: latitude ?? this.latitude,
         longitude: longitude ?? this.longitude,
         island: island ?? this.island,
+        imageUrl: imageUrl ?? this.imageUrl,
+        imageThumbUrl: imageThumbUrl ?? this.imageThumbUrl,
+        imageCredit: imageCredit ?? this.imageCredit,
+        imageLicense: imageLicense ?? this.imageLicense,
+        imageLicenseUrl: imageLicenseUrl ?? this.imageLicenseUrl,
+        imageSourceUrl: imageSourceUrl ?? this.imageSourceUrl,
+        history: history ?? this.history,
+        historySourceUrl: historySourceUrl ?? this.historySourceUrl,
+        historyLicense: historyLicense ?? this.historyLicense,
+        historyLicenseUrl: historyLicenseUrl ?? this.historyLicenseUrl,
+        wikipediaUrl: wikipediaUrl ?? this.wikipediaUrl,
+        province: province ?? this.province,
       );
 
   @override
